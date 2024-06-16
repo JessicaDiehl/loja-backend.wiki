@@ -1,6 +1,95 @@
 ## Carrinho 
 ## Produtos
+### Funcionalidades
+A estrutura do produto, definida no pacote `model`, representa os detalhes de um produto disponível no catálogo.
+```go
+package model
+
+type Produto struct {
+    Id         string  `json:"id"`          // Identificador único do produto
+    Nome       string  `json:"nome"`        // Nome do produto
+    Descricao  string  `json:"descricao"`   // Descrição do produto
+    Categoria  string  `json:"categoria"`   // Categoria à qual o produto pertence
+    Valor      float64 `json:"valor"`       // Valor (preço) do produto
+    Quantidade int     `json:"quantidade"`  // Quantidade disponível em estoque
+    Imagem     string  `json:"imagem"`      // URL da imagem do produto
+}
+```
+
 ## Usuarios (login, cadastro) 
 ## Lista de desejos 
 ## Pagamentos 
 ## Catalogo  
+
+
+O catálogo é a parte central do backend da loja online, responsável por gerenciar os produtos disponíveis para venda. Ele inclui funcionalidades como a busca de produtos por nome, o registro de novos produtos, atualização de produtos e remoção de produtos.
+
+### Funcionalidades
+
+### Busca de Produtos por Nome
+
+```go
+produtosPorNome(nome string): Busca produtos pelo nome.
+```
+
+**Endpoint:**
+```
+GET /produtos?nome={nome}
+```
+
+**Parâmetros:**
+- `nome` (string): Nome do produto a ser buscado.
+
+**Retorno:**
+- Uma lista de produtos (`[]model.Produto`) que correspondem ao nome fornecido.
+
+### Registra Novos Produtos
+
+```go
+registraProduto(produtoNovo model.Produto): Registra um novo produto no catálogo.
+```
+
+**Endpoint:**
+```
+POST /produtos
+```
+
+**Parâmetros:**
+- `produtoNovo` (model.Produto): Estrutura do novo produto a ser registrado.
+
+**Retorno:**
+- Erro, caso o ID do produto já exista.
+
+### Atualiza Produtos
+
+```go
+atualizaProduto(produtoAtualizado model.Produto): Permite atualizar informações de um produto existente.
+```
+
+**Endpoint:**
+```
+PUT /produtos/{id}
+```
+
+**Parâmetros:**
+- `produtoAtualizado` (model.Produto): Estrutura do produto com informações atualizadas.
+
+**Retorno:**
+- Um erro (`error`) caso o produto não seja encontrado, ou `nil` se a atualização for bem-sucedida.
+
+### Remove Produtos
+
+```go
+removeProduto(id string): Remove um produto do catálogo.
+```
+
+**Endpoint:**
+```
+DELETE /produtos/{id}
+```
+
+**Parâmetros:**
+- `id` (string): Identificador único do produto a ser removido.
+
+**Retorno:**
+- Um erro (`error`) caso o produto não seja encontrado, ou `nil` se a remoção for bem-sucedida.
