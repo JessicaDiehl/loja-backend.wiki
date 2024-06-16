@@ -1,6 +1,6 @@
 ## Carrinho 
 ## Produtos
-### Funcionalidades
+
 A estrutura do produto, definida no pacote `model`, representa os detalhes de um produto disponível no catálogo. Possui atributos como ID, nome, descrição, categoria, valor, quantidade e imagem.
 ```go
 package model
