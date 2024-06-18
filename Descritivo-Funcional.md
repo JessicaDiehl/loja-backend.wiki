@@ -88,6 +88,53 @@ type Produto struct {
 ```
 
 ## Usuarios (login, cadastro) 
+
+Os usuários da aplicação se baseiam no seguinte modelo:
+
+```go
+package model
+
+type Usuario struct {
+	Id    string
+	Nome  string
+	Email string
+	Senha string
+}
+```
+
+### Criação de usuário
+
+**Endpoint:**
+```
+POST /usuarios
+```
+
+**Parâmetros:**
+- model.Usuario: Estrutura do novo usuario a ser registrado.
+
+**Retorno:**
+- Erro, caso não seja possível gerar uma hash a partir da senha
+
+
+### Login de Usuário
+**Endpoint:**
+```
+POST /login
+```
+
+**Parâmetros:**
+- Credenciais a serem utilizadas no login
+
+```go
+var credenciais struct {
+        Email string `json:"email"`
+        Senha string `json:"senha"`
+    }
+```
+
+**Retorno:**
+- Erro, caso as credenciais estiverem incorretas
+
 ## Lista de desejos 
 ## Pagamentos 
 ## Catalogo  
