@@ -22,7 +22,7 @@ type InfosProduto struct {
 
 **Endpoint:**
 ```
-GET /carrinho/{id}
+GET /carrinhos/{id}
 ```
 
 **Parâmetros:**
@@ -35,7 +35,7 @@ GET /carrinho/{id}
 
 **Endpoint:**
 ```
-POST /carrinho
+POST /carrinhos
 ```
 
 **Parâmetros:**
@@ -43,6 +43,30 @@ POST /carrinho
 
 **Retorno:**
 - O novo carrinho criado
+
+**Endpoint:**
+```
+PUT /carrinhos/{id}
+```
+
+**Parâmetros:**
+- model.Carrinho: Estrutura do carrinho com informações atualizadas.
+
+**Retorno:**
+- Um erro (`error`) caso o carrinho não seja encontrado, ou o carrinho atualizado caso a atualização seja bem-sucedida.
+
+### Remove Carrinhos
+
+**Endpoint:**
+```
+DELETE /carrinhos/{id}
+```
+
+**Parâmetros:**
+- `id` (string): Identificador único do carrinho a ser removido.
+
+**Retorno:**
+- Um erro (`error`) caso o carrinho não seja encontrado, ou `nil` se a remoção for bem-sucedida.
 
 ## Produtos
 
