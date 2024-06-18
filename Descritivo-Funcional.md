@@ -1,4 +1,21 @@
 ## Carrinho 
+O carrinho de produtos representa a compra em andamento realizada pelo usuário. Sua estrutura está definida no pacote `model`, com atributos como Id, UserId, ValorTotal e InfosProduto, que, por sua vez, possui ProdutoId e QuantidadeDeProduto.
+```go
+package model
+
+type Carrinho struct {
+	Id           string
+	UserId       string
+	ValorTotal   float64
+	InfosProduto []InfosProduto
+}
+
+type InfosProduto struct {
+	ProdutoId           string
+	QuantidadeDeProduto int
+}
+```
+
 ## Produtos
 
 A estrutura do produto, definida no pacote `model`, representa os detalhes de um produto disponível no catálogo. Possui atributos como ID, nome, descrição, categoria, valor, quantidade e imagem.
