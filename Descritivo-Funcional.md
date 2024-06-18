@@ -16,6 +16,34 @@ type InfosProduto struct {
 }
 ```
 
+### Funcionalidades
+
+### Busca de Carrinho por Id
+
+**Endpoint:**
+```
+GET /carrinho/{id}
+```
+
+**Parâmetros:**
+- `id` (string): Id do carrinho a ser buscado
+
+**Retorno:**
+- Um carrinho (`model.Carrinho`) que corresponde ao Id buscado
+
+### Registra um novo carrinho
+
+**Endpoint:**
+```
+POST /carrinho
+```
+
+**Parâmetros:**
+- model.Carrinho: Estrutura do novo carrinho a ser registrado.
+
+**Retorno:**
+- O novo carrinho criado
+
 ## Produtos
 
 A estrutura do produto, definida no pacote `model`, representa os detalhes de um produto disponível no catálogo. Possui atributos como ID, nome, descrição, categoria, valor, quantidade e imagem.
