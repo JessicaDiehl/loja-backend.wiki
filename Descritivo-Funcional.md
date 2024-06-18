@@ -44,6 +44,8 @@ POST /carrinhos
 **Retorno:**
 - O novo carrinho criado
 
+### Atualiza carrinho
+
 **Endpoint:**
 ```
 PUT /carrinhos/{id}
