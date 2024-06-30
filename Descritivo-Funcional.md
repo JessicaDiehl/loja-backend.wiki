@@ -138,6 +138,84 @@ var credenciais struct {
 ## Lista de desejos 
 
 
+### Estrutura
+A estrutura do item da lista de desejos é definida no pacote principal e inclui atributos como ID, Name (nome do produto desejado) e Price (preço do produto).
+
+```go
+package model
+
+type ListaDeDesejos struct {
+	Id         string
+	UserId     string
+	ProdutdoId []string
+}
+
+var wishlist []ListaDeDesejos 
+```
+
+### Funcionalidades
+1. *Adicionar Item à Lista de Desejos*
+   - *Endpoint*: POST /lista-desejos
+   - *Parâmetros*: Objeto ListaDeDesejos 
+   - *Retorno*: O item da lista de desejos adicionado
+
+   ```go
+   func createItemWishlist(w http.ResponseWriter, r *http.Request) {
+       var item ListaDeDesejos 
+       _ = json.NewDecoder(r.Body).Decode(&item)
+       item.Id = uuid.New().String() // gera ID único
+       wishlist = append(wishlist, item)
+       json.NewEncoder(w).Encode(item)
+   }
+   ```
+
+2. *Obter Itens da Lista de Desejos*
+   - *Endpoint*: GET /lista-desejos
+   - *Retorno*: Lista de todos os itens da lista de desejos
+
+   ```go
+   func getItemsWishlist(w http.ResponseWriter, r *http.Request) {
+       w.Header().Set("Content-Type", "application/json")
+       json.NewEncoder(w).Encode(wishlist)
+   }
+   ```
+
+3. *Remover Item da Lista de Desejos*
+   - *Endpoint*: DELETE /lista-desejos/{id}
+   - *Parâmetros*: id (string)
+   - *Retorno*: Lista atualizada de itens da lista de desejos após a remoção
+
+   ```go
+   func deleteItemWishlist(w http.ResponseWriter, r *http.Request) {
+       params := mux.Vars(r)
+       id := params["id"]
+
+       for index, item := range wishlist {
+           if item.ID == id {
+               wishlist = append(wishlist[:index], wishlist[index+1:]...)
+               break
+           }
+       }
+
+       json.NewEncoder(w).Encode(wishlist)
+   }
+   ```
+
+### Configuração das Rotas
+Para integrar essas funcionalidades ao seu servidor HTTP usando o pacote mux, configure as seguintes rotas:
+
+```go
+func main() {
+    r := mux.NewRouter()
+
+    r.HandleFunc("/lista-desejos", createItemWishlist).Methods("POST")
+    r.HandleFunc("/lista-desejos", getItemsWishlist).Methods("GET")
+    r.HandleFunc("/lista-desejos/{id}", deleteItemWishlist).Methods("DELETE")
+
+    http.ListenAndServe(":8000", r)
+}
+```
+
 
 ## Pagamentos 
 
