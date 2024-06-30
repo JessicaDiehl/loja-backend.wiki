@@ -136,7 +136,92 @@ var credenciais struct {
 - Erro, caso as credenciais estiverem incorretas
 
 ## Lista de desejos 
+
+
+
 ## Pagamentos 
+
+### Estrutura
+A estrutura do pagamento é definida no pacote principal e representa os detalhes de uma transação de pagamento. Possui atributos como ID, Amount (valor), Status e Timestamp (data e hora).
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "net/http"
+    "github.com/gorilla/mux"
+    "github.com/google/uuid"
+    "time"
+)
+
+type Payment struct {
+    ID        string  `json:"id"`        // Identificador único do pagamento
+    Amount    float64 `json:"amount"`    // Valor do pagamento
+    Status    string  `json:"status"`    // Status do pagamento
+    Timestamp string  `json:"timestamp"` // Data e hora do pagamento
+}
+
+var payments []Payment
+```
+
+### Funcionalidades
+1. *Criação de Pagamento*
+   - *Endpoint*: POST /pagamentos
+   - *Parâmetros*: Objeto Payment
+   - *Retorno*: O novo pagamento criado
+
+
+   ```go
+   func createPagamento(w http.ResponseWriter, r *http.Request) {
+       var payment Payment
+       _ = json.NewDecoder(r.Body).Decode(&payment)
+       payment.ID = uuid.New().String() // gera ID único
+       payment.Status = "Processed"
+       payment.Timestamp = time.Now().Format(time.RFC3339)
+       payments = append(payments, payment)
+       json.NewEncoder(w).Encode(payment)
+   }
+   ```
+
+2. *Busca de Pagamento por Id*
+   - *Endpoint*: GET /pagamentos/{id}
+   - *Parâmetros*: id (string)
+   - *Retorno*: Um objeto Payment que corresponde ao Id buscado ou uma mensagem de erro se não encontrado
+
+
+   ```go
+   func getPagamento(w http.ResponseWriter, r *http.Request) {
+       params := mux.Vars(r)
+       id := params["id"]
+
+       for _, payment := range payments {
+           if payment.ID == id {
+               json.NewEncoder(w).Encode(payment)
+               return
+           }
+       }
+
+       w.WriteHeader(http.StatusNotFound)
+       json.NewEncoder(w).Encode(map[string]string{"message": "Pagamento não encontrado"})
+   }
+   ```
+
+### Configuração das Rotas
+Para integrar essas funcionalidades no seu servidor HTTP, é necessário configurar as rotas usando o pacote mux.
+
+
+```go
+func main() {
+    r := mux.NewRouter()
+
+    r.HandleFunc("/pagamentos", createPagamento).Methods("POST")
+    r.HandleFunc("/pagamentos/{id}", getPagamento).Methods("GET")
+
+    http.ListenAndServe(":8000", r)
+}
+```
+
 ## Catalogo  
 
 
